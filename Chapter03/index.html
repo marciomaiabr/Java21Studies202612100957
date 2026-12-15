@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Minha Página HTML5</title>
+	</head>
+	<body>
+		<header>
+			<h1>Capitulo 03</h1>
+			<h2>Blocos de Decisão</h2>
+			<h3>Switch's</h3>
+		</header>
+		<main>
+
+			<section id="estudo">
+				<h4>Traditional switch statement (Instrução Tradicional)</h4>
+
+<pre>
+
+É o "Switch Tradicional", a forma clássica do comando switch, que não segue as normas e padrões do "Enhanced switch statement" que se mantém por razões de compatibilidade com versões anteriores.
+Escopo de Variáveis Locais
+Escopo Único do Bloco: Todo o bloco do switch compartilha um único escopo. Uma variável declarada em um rótulo case (ex.: case 1: int x = 10;) permanece no escopo até o final de todo o bloco switch.
+Proibição de Redeclaração: Redefinir a mesma variável em outro case do mesmo bloco (ex.: case 2: int x = 20;) causa erro de compilação, a menos que cada rótulo utilize seu próprio bloco isolado por chaves {}.
+Definite Assignment: Se o fluxo desviar de um case que declara uma variável sem inicializador e tentar acessá-la em outro case, o compilador gera erro por não garantir que a variável foi atribuída.
+Regras Estritas para Variáveis final em Rótulos case
+Uma variável final só pode ser usada em um rótulo case se for uma constante de compilação genuína.
+Deve obrigatoriamente ser inicializada com um literal ou uma expressão constante na mesma linha de sua declaração. Se for inicializada por chamada de método, não é considerada constante de compilação e gerará erro se usada.
+Suporte a Bloco Switch Vazio
+Um switch statement tradicional não é obrigado a conter nenhum rótulo case ou default, ou seja, "int pi1 = 7; switch (pi1) {}" compila e roda sem erros.
+É permitido e opcional o uso de chaves {} e múltiplos blocos de chaves {} por "case block" :
+byte pb1 = 1; switch (pb1) { case 1: System.out.println("1..."); break; }
+switch (pb1) { case 1: { System.out.println("1..."); break; } }
+switch (pb1) { case 1: { System.out.println("1..."); } break; }
+switch (pb1) { case 1: { System.out.println("1..."); } { System.out.println("1.1..."); } break; }
+switch (pb1) { case 1: System.out.println("1..."); { System.out.println("1.1..."); } break; }
+switch (pb1) { case 1: System.out.println("1..."); System.out.println("1.1..."); break; }
+Erro de Código Inalcançável (Unreachable Code):
+Gera erro de compilação se houver qualquer instrução colocada imediatamente após um break, continue ou return dentro de um grupo de case, independentemente de o fluxo alcançar essa linha em tempo de execução.
+Posicionamento Flexível do Rótulo default
+O rótulo default pode aparecer em qualquer posição no bloco switch (no início, no meio ou no fim).
+Caso o default esteja posicionado antes de outros rótulos case e não inclua um break, a execução continuará por fall-through para os rótulos case subsequentes.
+Unboxing Automático na Expressão Seletora:
+Para os tipos wrappers (Byte, Short, Character, Integer), o Java realiza um unboxing conversion automático ao avaliar a correspondência de valores em tempo de execução.
+Restrição da Instrução continue
+A instrução continue não pode ser usada tendo o switch como alvo direto.
+int pi1 = 7; MEU_LABEL: switch (pi1) { case 1: System.out.println("1..."); continue MEU_LABEL; } // error: not a loop label: MEU_LABEL
+int pi1 = 7; MEU_LABEL: switch (pi1) { case 1: System.out.println("1..."); continue; } // error: continue outside of loop
+O continue só é permitido dentro de um switch se ele estiver contido em um laço envolvente (for, while, do-while), afetando a repetição do laço.
+for (int i = 0; i < 5; i++) { switch (i) { case 1: System.out.println("1..."); continue; } }
+int pi1 = 7; switch (pi1) { case 1: System.out.println("1..."); for (int i = 0; i < 5; i++) continue; }
+Interrupção com break Rotulado (Labeled Break):
+O controle de fluxo dentro do switch tradicional permite não apenas o break simples, mas também o break <identificador>; para transferir o controle para um bloco externo rotulado.
+Comportamento e Fluxo:
+Cascata (fall-through): o fluxo de execução passa sequencialmente de um rótulo case para o próximo, a menos que seja interrompido por comandos de desvio como break.
+Falta de exaustividade: no switch tradicional, não é obrigatório cobrir todos os valores possíveis da expressão seletora nem fornecer um rótulo default.
+É Permitido:
+Permitido e obrigatório a Sintaxe Tradicional (Switch Labeled Statement Groups) que Utiliza exclusivamente dois-pontos ":".
+Referente aos primitivos, única e exclusivamente os primitivos integrais: byte, short, char e int são permitidos.
+Referênte aos Wrappers, única e exclusivamente Byte, Short, Character e Integer.
+Inferência com var: Permitido em todos os switch’s desde que o tipo resolvido seja um dos tipos válidos para este switch.
+Classe String:
+Permitido, a igualdade é verificada pelo método "equals()", porém é estrito única e exclusivamente à: declarado como "String" ou "String Constant" ou "Local Variable Type Inference" (var) de String. Ex.:
+"switch ("v1") {..." ou "String s1 = "v1"; switch (s1) {..." ou "var s1 = "v1"; switch (s1) {...".
+Referência null nos tipos de referência permitidos para este switch na Expressão Seletora em Tempo de Execução, porém gera "NullPointerException".
+No Java 21 é possível "case null:" porém deixa de ser um "Traditional switch" e passa a ser um "Enhanced switch" sendo tratado sob as regras de pattern matching, o que passa a exigir exaustividade.
+Em "Traditional switch statement" não é permitido o literal "null" em nenhuma posição, seja em "case block" ou em "Expression"/"Selector expression".
+Se "null" estiver em "case block" configura "Enhanced switch".
+Se "null" estiver em "Expression"/"Selector expression" e o "case block" for "null", não é permitido compara a constante com "Null Literal". Ex.:
+"final Integer oi1 = Integer.valueOf(1); switch (null) { case oi1: System.out.println("Nulo..."); break; }" // error: incompatible types
+Rótulo default Opcional: a exaustividade não é exigida.
+Múltiplas Constantes em um Único Rótulo case.
+Controle de Fluxo e Passagem Direta (Fall-Through):
+É permitido utilizar return, throw ou break para interromper a execução e sair do switch. Caso seja omitido, a execução passa automaticamente para os comandos do próximo case (fall-through).
+Tipos enum:
+Todos os enum são permitidos.
+É PERMITIDO utilizar apenas o nome simples da constante enum no rótulo case, ex.: "case PENNY:" sem o nome da classe qualificando-a como também utilizar o nome qualificado, ex.: "case Coin.PENNY:".
+Não é Permitido:
+Mais de um default: ter mais de um rótulo default no mesmo bloco.
+Expressões não constantes: utilizar variáveis ou expressões dinâmicas que não sejam constantes de compilação nos rótulos de case.
+Uso dos tipos primitivos e Wrappers boolean, long, float e double.
+Constantes Duplicadas (Erro de Compilação): Não é permitido repetir a mesma constante no mesmo rótulo case ou em mais de um rótulo case dentro do mesmo bloco switch.
+Valores de Tipos Incompatíveis: Não é permitido usar constantes/ rótulos de case que não pertençam ao tipo da expressão seletora, ex.:
+"byte pb1 = 1; switch (pb1) { case 1000: Sys..." ou "String s1 = "v1"; switch (s1) { case 1: Sys..." geram error: incompatible types.
+Uso da Instrução yield (Erro de Compilação): Não é permitido usar a instrução yield dentro de um switch statement tradicional (o comando yield é restrito a expressões switch expression).
+
+</pre>
+
+			</section>
+
+		</main>
+		<footer>
+			<p>&copy; 2026 — Exemplo de HTML5</p>
+		</footer>
+
+	</body>
+</html>
